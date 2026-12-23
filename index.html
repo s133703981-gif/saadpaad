@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Saad 💖 4D Complete Storybook</title>
+  <style>
+    :root {
+      --bg-1: #fff1e6;
+      --bg-2: #fde2ec;
+      --bg-3: #efe5ff;
+      --bg-4: #fff8f3;
+      --ink: #3c1939;
+      --muted: #6f436b;
+      --rose: #f25292;
+      --rose-deep: #c92d6c;
+      --card: rgba(255, 255, 255, 0.82);
+      --card-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(255, 255, 255, 0.96);
+    }
+
+    body.night-mode {
+      --bg-1: #1e132b;
+      --bg-2: #2d1636;
+      --bg-3: #1b1b3a;
+      --bg-4: #24142c;
+      --ink: #fff2f8;
+      --muted: #dec4de;
+      --card: rgba(42, 24, 56, 0.78);
+      --card-strong: rgba(54, 32, 72, 0.9);
+      --border: rgba(255, 210, 235, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 196, 168, 0.5) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(255, 166, 206, 0.48) 0%, transparent 45%),
+        radial-gradient(circle at 22% 82%, rgba(196, 164, 255, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 84% 80%, rgba(255, 224, 178, 0.48) 0%, transparent 44%),
+        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 42%, var(--bg-3) 78%, var(--bg-4) 100%);
+      background-size: 140% 140%;
+      animation: meshDrift 18s ease-in-out infinite alternate;
+      transition: color 0.4s ease, background 0.6s ease;
+    }
+
+    @keyframes meshDrift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 60% 40%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: transform 0.12s ease-out;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.46;
+      animation: orbFloat 15s ease-in-out infinite;
+    }
+
+    .orb-1 { width: 220px; height: 220px; top: 8%; left: 6%; background: #ffc8b8; }
+    .orb-2 { width: 260px; height: 260px; top: 24%; right: 5%; background: #f8b4d9; animation-delay: -3s; }
+    .orb-3 { width: 240px; height: 240px; bottom: 16%; left: 10%; background: #d6b8ff; animation-delay: -6s; }
+    .orb-4 { width: 190px; height: 190px; bottom: 22%; right: 12%; background: #ffe2b0; animation-delay: -9s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(16px, -22px) scale(1.07); }
+    }
+
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px clamp(14px, 4vw, 34px) 52px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar & Progress Dots */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: var(--card-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--rose);
+      box-shadow: 0 6px 18px rgba(190, 95, 150, 0.14);
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(242, 82, 146, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, #f25292, #a77bff);
+    }
+
+    /* Multi-Page Views */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      flex: 1;
+    }
+
+    .page-view.active { display: block; }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-shell {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid var(--border);
+      border-radius: 32px;
+      padding: clamp(20px, 4.2vw, 38px);
+      box-shadow: 0 24px 56px rgba(165, 78, 138, 0.16);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(255,227,239,0.95), rgba(242,228,255,0.95));
+      color: #c92d6c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.05rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #f25292, #ff8d6b, #9b6bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub-text {
+      font-size: clamp(0.96rem, 2.2vw, 1.06rem);
+      line-height: 1.72;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .vibe-box {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    body.night-mode .vibe-box { background: rgba(34, 18, 48, 0.68); }
+
+    .vibe-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .vibe-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+    .vibe-btn {
+      border: 1.5px solid #eccbe0;
+      background: var(--card-strong);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .vibe-btn.active {
+      background: linear-gradient(135deg, #f25292, #a77bff);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(175, 80, 150, 0.25);
+    }
+
+    .vibe-quote { font-size: 0.86rem; font-weight: 700; color: var(--ink); line-height: 1.45; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7eb3, #f25292);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(242, 82, 146, 0.34);
+    }
+
+    .btn-wish {
+      background: linear-gradient(135deg, #a77bff, #ff7eb3);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(155, 107, 255, 0.28);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #a77bff, #f25292);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(155, 107, 255, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--card-strong);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Zero-Error Interactive 3D Cake Stage */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 46vw, 410px);
+      border-radius: 26px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 28%, rgba(255,255,255,0.92) 0%, rgba(255,222,239,0.72) 55%, rgba(220,198,255,0.7) 100%);
+      border: 2px solid var(--border);
+      box-shadow: inset 0 0 34px rgba(255, 140, 195, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .stage-box:active { cursor: grabbing; }
+
+    body.night-mode .stage-box {
+      background: radial-gradient(circle at 50% 32%, rgba(92,48,118,0.85) 0%, rgba(40,22,60,0.88) 70%);
+    }
+
+    .cake-scene {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+    }
+
+    .cake-float {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: cakeBob 3.2s ease-in-out infinite;
+    }
+
+    @keyframes cakeBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 44px;
+      border-radius: 7px 7px 2px 2px;
+      background: repeating-linear-gradient(-45deg, #ff4d94, #ff4d94 6px, #fff 6px, #fff 12px);
+      margin-bottom: -4px;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      border-radius: 50% 50% 35% 35%;
+      background: radial-gradient(circle at 50% 65%, #fff7b2 0%, #ffbe0b 55%, #fb5607 100%);
+      box-shadow: 0 0 18px #ffbe0b, 0 0 34px rgba(255, 190, 11, 0.7);
+      animation: flicker 0.6s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(0.92, 1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.06, 1.12) rotate(3deg); }
+    }
+
+    .flame.out { display: none; }
+
+    .tier-top {
+      position: relative;
+      width: 126px;
+      height: 54px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(90deg, #b88cff 0%, #e4c8ff 45%, #a77bff 100%);
+      box-shadow: inset 0 -8px 14px rgba(105, 55, 175, 0.25), 0 8px 18px rgba(120, 70, 170, 0.2);
+      z-index: 4;
+      margin-bottom: -8px;
+    }
+
+    .icing-top {
+      position: absolute;
+      top: 0;
+      left: -2px;
+      right: -2px;
+      height: 20px;
+      border-radius: 18px 18px 12px 12px;
+      background: radial-gradient(circle at 18% 100%, #fffaf7 12px, transparent 13px),
+                  radial-gradient(circle at 42% 100%, #fffaf7 14px, transparent 15px),
+                  radial-gradient(circle at 68% 100%, #fffaf7 12px, transparent 13px),
+                  radial-gradient(circle at 88% 100%, #fffaf7 10px, transparent 11px),
+                  #fffaf7;
+    }
+
+    .tier-bottom {
+      position: relative;
+      width: 178px;
+      height: 68px;
+      border-radius: 20px 20px 12px 12px;
+      background: linear-gradient(90deg, #f25292 0%, #ff9ec7 45%, #e63e80 100%);
+      box-shadow: inset 0 -10px 16px rgba(165, 25, 80, 0.28), 0 14px 26px rgba(190, 60, 120, 0.26);
+      z-index: 3;
+    }
+
+    .icing-bottom {
+      position: absolute;
+      top: 0;
+      left: -2px;
+      right: -2px;
+      height: 22px;
+      border-radius: 20px 20px 12px 12px;
+      background: radial-gradient(circle at 14% 100%, #fffaf7 14px, transparent 15px),
+                  radial-gradient(circle at 36% 100%, #fffaf7 16px, transparent 17px),
+                  radial-gradient(circle at 60% 100%, #fffaf7 13px, transparent 14px),
+                  radial-gradient(circle at 82% 100%, #fffaf7 15px, transparent 16px),
+                  #fffaf7;
+    }
+
+    .plate {
+      width: 214px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #e8dbe8, #ffffff, #e8dbe8);
+      box-shadow: 0 10px 24px rgba(90, 40, 80, 0.22);
+      margin-top: -5px;
+      z-index: 2;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      animation: spinSlow 9s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-heart {
+      position: absolute;
+      font-size: 1.25rem;
+      filter: drop-shadow(0 4px 8px rgba(242, 82, 146, 0.35));
+    }
+
+    .oh-1 { top: 6%; left: 46%; }
+    .oh-2 { top: 44%; right: 2%; }
+    .oh-3 { bottom: 6%; left: 46%; }
+    .oh-4 { top: 44%; left: 2%; }
+
+    .burst-heart {
+      position: absolute;
+      font-size: 1.35rem;
+      pointer-events: none;
+      z-index: 12;
+      animation: popFly 1.1s ease-out forwards;
+    }
+
+    @keyframes popFly {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25); opacity: 0; }
+    }
+
+    .wish-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.92);
+      color: #c92d6c;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(180, 80, 140, 0.16);
+      z-index: 10;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #5c3158;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Section Headers */
+    .sec-head { text-align: center; margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3.6vw, 2.15rem); font-weight: 900; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-weight: 600; font-size: 0.95rem; max-width: 680px; margin: 0 auto; }
+
+    /* Page 2: 6 Polaroids */
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .polaroid {
+      background: var(--card-strong);
+      padding: 12px 12px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 14px 32px rgba(155, 75, 130, 0.13);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .polaroid:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 20px 38px rgba(155, 75, 130, 0.2); }
+    .photo-frame { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #fff0f7; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .polaroid-caption { margin-top: 10px; font-weight: 900; font-size: 0.96rem; text-align: center; }
+    .polaroid-sub { margin-top: 4px; font-size: 0.8rem; text-align: center; color: var(--muted); font-weight: 600; }
+
+    /* Page 3: 6 Flip Cards + 4 Vault */
+    .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 30px; }
+    .flip-card { perspective: 1100px; height: 200px; cursor: pointer; }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 26px rgba(170, 85, 140, 0.12);
+    }
+
+    .flip-front { background: var(--card-strong); }
+    .flip-back { background: linear-gradient(135deg, #f25292, #9b6bff); color: #fff; transform: rotateY(180deg); }
+    .flip-emoji { font-size: 1.9rem; margin-bottom: 8px; }
+    .flip-title { font-weight: 900; font-size: 1.02rem; line-height: 1.3; }
+    .flip-note { font-size: 0.84rem; opacity: 0.94; margin-top: 7px; font-weight: 600; line-height: 1.48; }
+
+    .vault-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .vault-card {
+      background: var(--card-strong);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 26px rgba(165, 80, 140, 0.11);
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .vault-card:hover { transform: translateY(-3px); }
+    .vault-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .vault-title { font-weight: 900; font-size: 0.98rem; color: var(--ink); }
+    .vault-tag { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #ffe3ef; color: #c92d6c; white-space: nowrap; }
+    .vault-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(242,82,146,0.35); color: var(--muted); font-size: 0.92rem; line-height: 1.65; font-weight: 600; }
+    .vault-card.open .vault-body { display: block; }
+
+    /* Page 4: Letter */
+    .letter-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffe1ee;
+      color: #c92d6c;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .letter-text p { font-size: clamp(0.98rem, 2.2vw, 1.08rem); line-height: 1.86; font-weight: 600; margin-bottom: 15px; }
+    .sign { font-weight: 900; font-size: 1.12rem; color: var(--rose); margin-top: 14px; }
+
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(242, 82, 146, 0.3);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .photo-grid, .flip-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) { .vault-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) {
+      .photo-grid, .flip-grid { grid-template-columns: 1fr; }
+      .page-nav { flex-direction: column-reverse; }
+      .page-nav .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bokeh-layer" id="parallaxLayer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="pill" id="timeGreeting">🎂 Happy Birthday Saad</div>
+      <div class="step-dots" aria-label="Page navigation">
+        <button class="dot active" data-go="0" title="Page 1: Birthday Cake"></button>
+        <button class="dot" data-go="1" title="Page 2: Memories"></button>
+        <button class="dot" data-go="2" title="Page 3: Mature Notes"></button>
+        <button class="dot" data-go="3" title="Page 4: Final Letter"></button>
+      </div>
+      <button type="button" class="pill" id="themeBtn" style="cursor:pointer;">🌙 Mode</button>
+    </div>
+
+    <!-- PAGE 1: BIRTHDAY WELCOME & GUARANTEED 3D CAKE -->
+    <section class="page-view active" id="page-0">
+      <div class="card-shell">
+        <div class="hero-grid">
+          <div>
+            <div class="badge">🎀 Page 1 of 4 • 4D-Feel Birthday Surprise</div>
+            <h1>Happy Birthday, <span>Saad!</span></h1>
+            <p class="sub-text">
+              Saad, aaj ka din tumhare naam hai! Cake ko drag karke ghumao, candle bujha kar wish maango, aur one-click mein apni journey aage badhao.
+            </p>
+
+            <div class="vibe-box">
+              <div class="vibe-label">Aaj Ki Vibe Chuno:</div>
+              <div class="vibe-pills">
+                <button type="button" class="vibe-btn active" data-speed="10s" data-note="🌿 Calm & Grateful: Jo mil gaya hai uska shukriya, aur jo aane wala hai uske liye taiyari.">Calm & Grateful</button>
+                <button type="button" class="vibe-btn" data-speed="6s" data-note="🎯 Focused & Ambitious: Shor kam, kaam zyada—steady steps se bade goals ki taraf.">Focused & Ambitious</button>
+                <button type="button" class="vibe-btn" data-speed="3.5s" data-note="🎉 Celebration Mode: Aaj thoda ruk kar khud ki mehnat aur khushi ko celebrate karo!">Celebration Mode</button>
+              </div>
+              <div class="vibe-quote" id="vibeQuote">🌿 Calm & Grateful: Jo mil gaya hai uska shukriya, aur jo aane wala hai uske liye taiyari.</div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="burstBtn">🎉 Hearts Burst + Chime</button>
+              <button type="button" class="btn btn-wish" id="wishBtn">🕯️ Blow Candle</button>
+            </div>
+          </div>
+
+          <div class="stage-box" id="cakeStage">
+            <div class="wish-banner" id="wishBanner">✨ Candle jal rahi hai—wish maango!</div>
+            <div class="cake-scene" id="cakeScene">
+              <div class="orbit-ring" id="orbitRing">
+                <span class="orbit-heart oh-1">💖</span>
+                <span class="orbit-heart oh-2">💜</span>
+                <span class="orbit-heart oh-3">🩷</span>
+                <span class="orbit-heart oh-4">✨</span>
+              </div>
+              <div class="cake-float">
+                <div class="candle">
+                  <div class="flame" id="candleFlame"></div>
+                </div>
+                <div class="tier-top">
+                  <div class="icing-top"></div>
+                </div>
+                <div class="tier-bottom">
+                  <div class="icing-bottom"></div>
+                </div>
+                <div class="plate"></div>
+              </div>
+            </div>
+            <div class="stage-hint">👆 / 🖱️ Drag karke Cake ghumao • Tilt depth</div>
+          </div>
+        </div>
+
+        <div class="page-nav" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-next" onclick="goToPage(1)">📸 Next: Memories Dekho →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: 6 LOCKED MEMORIES GALLERY -->
+    <section class="page-view" id="page-1">
+      <div class="card-shell">
+        <div class="sec-head">
+          <div class="badge">📸 Page 2 of 4 • Special Yaadein</div>
+          <h2>Saad Ki Cute Memory Gallery</h2>
+          <p>Sirf tumhari chuni hui photos—link kholne wala koi aur inhe badal nahi sakta</p>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="page-nav">
+          <button type="button" class="btn btn-secondary" onclick="goToPage(0)">← Back: Birthday Cake</button>
+          <button type="button" class="btn btn-next" onclick="goToPage(2)">💌 Next: Mature Notes →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: 6 FLIP CARDS + 4 "OPEN WHEN" VAULT -->
+    <section class="page-view" id="page-2">
+      <div class="card-shell">
+        <div class="sec-head">
+          <div class="badge">💌 Page 3 of 4 • Mature & Real Reflections</div>
+          <h2>Thoughtful Cards (Tap To Flip!)</h2>
+          <p>Har card ko tap karke peeche ka message padho, aur neeche wale "Open When" notes kholo</p>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-emoji">🌱</div>
+                <div class="flip-title">Card #1: Quiet Growth</div>
+                <div class="flip-note">Tap karke peeche ka message padho ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-title">Har Din Thoda Behtar</div>
+                <div class="flip-note">Saad, asli tarakki aksar shor ke bina hoti hai—tumhari steady growth aur samajh waqai kaabil-e-tareef hai 💖</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-emoji">🤍</div>
+                <div class="flip-title">Card #2: Grounded & Genuine</div>
+                <div class="flip-note">Tap karke peeche ka message padho ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-title">Apni Asli Pehchaan</div>
+                <div class="flip-note">Duniya mein bohot kuch badalta hai, par tumhari honesty, warmth aur pookie side usse aur khaas banati hai 🎀</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-emoji">🧭</div>
+                <div class="flip-title">Card #3: Direction & Clarity</div>
+                <div class="flip-note">Tap karke peeche ka message padho ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-title">Sahi Faisle Aur Himmat</div>
+                <div class="flip-note">Jab bhi raaste thode uljhe lagein, tumhari clarity aur patience tumhe sahi mod tak le aayegi 🌟</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-emoji">🍃</div>
+                <div class="flip-title">Card #4: Mental Peace</div>
+                <div class="flip-note">Tap karke peeche ka message padho ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-title">Sukoon Sabse Zaroori Hai</div>
+                <div class="flip-note">Har zimmedari aur target ke beech khud ke sukoon aur health ko kabhi nazarandaaz mat karna 🤍</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-emoji">⏳</div>
+                <div class="flip-title">Card #5: Patience With Process</div>
+                <div class="flip-note">Tap karke peeche ka message padho ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-title">Waqt Apna Rang Lata Hai</div>
+                <div class="flip-note">Jo beej tumne mehnat aur sabr se boye hain, woh sahi waqt par zaroor phal denge ✨</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-emoji">🤝</div>
+                <div class="flip-title">Card #6: Real Support</div>
+                <div class="flip-note">Tap karke peeche ka message padho ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-title">Akele Nahi Ho Tum</div>
+                <div class="flip-note">Chahe din achha ho ya thoda heavy—dil se duaayein aur saath hamesha tumhare saath hai 💕</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top: 16px;">
+          <h2 style="font-size: clamp(1.3rem, 3vw, 1.7rem);">🗝️ "Open When..." Mature Notes For Saad</h2>
+        </div>
+
+        <div class="vault-grid">
+          <div class="vault-card" onclick="this.classList.toggle('open')">
+            <div class="vault-top">
+              <div class="vault-title">Open When: Kaam Ya Padhai Ka Load Zyada Ho</div>
+              <div class="vault-tag">Tap to Open</div>
+            </div>
+            <div class="vault-body">
+              Saad, sab kuch ek hi din mein solve karne ki zaroorat nahi hoti. Ek deep breath lo, ek priority chuno, aur baaki cheezon ko thoda waqt do. Tum pehle bhi bohot kuch sambhaal chuke ho—yeh bhi ho jayega.
+            </div>
+          </div>
+
+          <div class="vault-card" onclick="this.classList.toggle('open')">
+            <div class="vault-top">
+              <div class="vault-title">Open When: Khud Par Thoda Doubt Aaye</div>
+              <div class="vault-tag">Tap to Open</div>
+            </div>
+            <div class="vault-body">
+              Har kisi ki timeline alag hoti hai. Apne pichle ek saal ko dekho—tumne kitna seekha, kitna handle kiya aur kitna aage badhe. Tum apni soch se zyada capable ho.
+            </div>
+          </div>
+
+          <div class="vault-card" onclick="this.classList.toggle('open')">
+            <div class="vault-top">
+              <div class="vault-title">Open When: Koi Naya Step Lena Ho</div>
+              <div class="vault-tag">Tap to Open</div>
+            </div>
+            <div class="vault-body">
+              100% perfect condition ka intezar karoge toh shuruat mein der ho sakti hai. Sahi intent ke saath pehla kadam rakho—baaki seekhne aur sudharne ka kaam saath-saath chalta rahega.
+            </div>
+          </div>
+
+          <div class="vault-card" onclick="this.classList.toggle('open')">
+            <div class="vault-top">
+              <div class="vault-title">Open When: Bas Ek Warm Reminder Chahiye Ho</div>
+              <div class="vault-tag">Tap to Open</div>
+            </div>
+            <div class="vault-body">
+              Tumhari presence, tumhari samajh aur tumhara pyaara nature waqai special hai. Aaj apne birthday par khud ke saath thoda soft aur kind raho.
+            </div>
+          </div>
+        </div>
+
+        <div class="page-nav">
+          <button type="button" class="btn btn-secondary" onclick="goToPage(1)">← Back: Memories</button>
+          <button type="button" class="btn btn-next" onclick="goToPage(3)">💖 Next: Dil Se Letter →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: FINAL HEARTFELT LETTER -->
+    <section class="page-view" id="page-3">
+      <div class="card-shell">
+        <div class="letter-seal">💌 Page 4 of 4 • Dil Se Likha Birthday Letter</div>
+        <h2 style="font-size: clamp(1.45rem, 3.2vw, 1.95rem); font-weight: 900; margin-bottom: 16px; color: var(--rose);">Mere Pyaare Saad, Aaj Tumhare Liye Kuch Baatein...</h2>
+
+        <div class="letter-text">
+          <p>
+            Saad, janamdin par aksar log bade-bade waade karte hain, par aaj main tumhare liye sirf ek sachhi aur dil se nikli baat kehna chahta hoon—tum jaise ho, wahi bohot khoobsurat hai. Tumhari pookie si cute energy ke saath-saath jo maturity aur samajh tum mein aayi hai, woh is birthday ko aur bhi khaas banati hai.
+          </p>
+          <p>
+            Zindagi aage badhne ke saath thodi real aur thodi demanding zaroor hoti hai, lekin saath hi woh humein apni asli taqat aur priorities bhi sikhati hai. Meri dua hai ki is naye saal mein tumhe aise mauke milein jahan tumhari mehnat, honesty aur talent dono ko sahi pehchaan mile.
+          </p>
+          <p>
+            Kabhi khud ko kam mat samajhna, aur kabhi apni khushi ke liye guilt mat rakho. Achhe waqt ko dil khol kar jiyo, aur mushkil waqt mein yaad rakho ki tum akela nahi ho.
+          </p>
+          <div class="sign">Happy Birthday once again, Saad! Dher saare pyaar, respect aur duaon ke saath 💖🎂</div>
+        </div>
+
+        <div class="page-nav">
+          <button type="button" class="btn btn-secondary" onclick="goToPage(0)">↺ Replay From Page 1</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.09);
+          osc.stop(ctx.currentTime + i * 0.09 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function triggerHaptic(ms = 25) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
+
+    // One-Click Multi-Page Navigation
+    const pages = document.querySelectorAll(".page-view");
+    const dots = document.querySelectorAll(".dot");
+
+    window.goToPage = function(idx) {
+      pages.forEach((p, i) => p.classList.toggle("active", i === idx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      triggerHaptic(20);
+    };
+
+    dots.forEach((d) => {
+      d.addEventListener("click", () => goToPage(parseInt(d.dataset.go, 10)));
+    });
+
+    // Time-aware Greeting & Auto Day/Night
+    const hour = new Date().getHours();
+    const timeEl = document.getElementById("timeGreeting");
+    if (hour >= 19 || hour < 6) {
+      document.body.classList.add("night-mode");
+      timeEl.textContent = "🌙 Cozy Night • Saad's Birthday";
+    } else if (hour < 12) {
+      timeEl.textContent = "🌅 Good Morning Saad";
+    } else {
+      timeEl.textContent = "☀️ Happy Birthday Saad";
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("night-mode");
+      triggerHaptic(18);
+    });
+
+    // 4D Parallax Depth (Mouse & Mobile Tilt)
+    const pLayer = document.getElementById("parallaxLayer");
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * -26;
+      const y = (e.clientY / window.innerHeight - 0.5) * -26;
+      pLayer.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        const x = Math.max(-18, Math.min(18, e.gamma)) * -1.1;
+        const y = Math.max(-18, Math.min(18, e.beta - 45)) * -1.1;
+        pLayer.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    });
+
+    // Interactive Drag Tilt on Cake Stage
+    const stage = document.getElementById("cakeStage");
+    const cakeScene = document.getElementById("cakeScene");
+    let dragging = false, startX = 0, startY = 0, rotX = 0, rotY = 0;
+
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      rotY = Math.max(-35, Math.min(35, dx * 0.25));
+      rotX = Math.max(-20, Math.min(20, -dy * 0.2));
+      cakeScene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+      cakeScene.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    // Hearts Burst Function
+    function spawnBurst(count = 16) {
+      const emojis = ["💖", "💜", "🩷", "✨", "🎉"];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("span");
+        h.className = "burst-heart";
+        h.textContent = emojis[i % emojis.length];
+        h.style.left = "50%";
+        h.style.top = "45%";
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const dist = 85 + Math.random() * 80;
+        h.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        h.style.setProperty("--ty", `${Math.sin(angle) * dist - 40}px`);
+        stage.appendChild(h);
+        setTimeout(() => h.remove(), 1150);
+      }
+    }
+
+    document.getElementById("burstBtn").addEventListener("click", () => {
+      spawnBurst(18);
+      playChime();
+      triggerHaptic(35);
+    });
+
+    // Vibe Switcher Interaction
+    const orbitRing = document.getElementById("orbitRing");
+    const vibeQuote = document.getElementById("vibeQuote");
+    document.querySelectorAll(".vibe-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".vibe-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        orbitRing.style.animationDuration = btn.dataset.speed;
+        vibeQuote.textContent = btn.dataset.note;
+        spawnBurst(10);
+        playChime();
+      });
+    });
+
+    // Blow Candle Wish Interaction
+    let wishMade = false;
+    const wishBtn = document.getElementById("wishBtn");
+    const wishBanner = document.getElementById("wishBanner");
+    const candleFlame = document.getElementById("candleFlame");
+
+    wishBtn.addEventListener("click", () => {
+      wishMade = !wishMade;
+      candleFlame.classList.toggle("out", wishMade);
+      if (wishMade) {
+        wishBanner.textContent = "🎉 Wish accepted! Saad ki saari khushiyaan poori hon 💖";
+        wishBtn.textContent = "🕯️ Candle Phir Jalao";
+        spawnBurst(24);
+        playChime();
+        triggerHaptic(70);
+      } else {
+        wishBanner.textContent = "✨ Candle jal rahi hai—wish maango!";
+        wishBtn.textContent = "🕯️ Blow Candle";
+      }
+    });
+
+    // 6 Locked Polaroid Photos (photo1.jpg already set)
+    const cuteCards = [
+      { img: "./photo1.jpg", title: "Birthday Star Saad", sub: "Aaj ka sabse special din!", bg1: "#ffb5a7", bg2: "#fff1eb", emoji: "👑", tag: "BIRTHDAY STAR" },
+      { img: "", title: "Pookie Mood On", sub: "Soft vibes & genuine smiles", bg1: "#d8b4fe", bg2: "#faf5ff", emoji: "🧸", tag: "POOKIE VIBE" },
+      { img: "", title: "Sweet Cake & Wishes", sub: "Har wish dil se poori ho", bg1: "#ff9ebb", bg2: "#fff0f6", emoji: "🎂", tag: "SWEET DAY" },
+      { img: "", title: "Sukoon & Good Energy", sub: "Hamesha halka aur khush mann", bg1: "#a5f3fc", bg2: "#ecfeff", emoji: "🌸", tag: "GOOD VIBES" },
+      { img: "", title: "Bright Future Ahead", sub: "Har mehnat ka meetha phal", bg1: "#fde68a", bg2: "#fffbeb", emoji: "✨", tag: "BIG DREAMS" },
+      { img: "", title: "Dil Se Yaadein", sub: "Aise hi pyaare bane raho", bg1: "#fbcfe8", bg2: "#fdf2f8", emoji: "💖", tag: "FOREVER BOND" }
+    ];
+
+    function makeCuteSvg(item) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${item.bg2}"/>
+              <stop offset="100%" stop-color="${item.bg1}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" rx="28" fill="url(#g)"/>
+          <circle cx="95" cy="85" r="46" fill="#ffffff" fill-opacity="0.5"/>
+          <circle cx="510" cy="365" r="62" fill="#ffffff" fill-opacity="0.38"/>
+          <rect x="175" y="42" width="250" height="36" rx="18" fill="#ffffff" fill-opacity="0.88"/>
+          <text x="300" y="66" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#3c1939">${item.tag}</text>
+          <text x="300" y="222" text-anchor="middle" font-size="112">${item.emoji}</text>
+          <text x="300" y="308" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="#3c1939">${item.title}</text>
+          <text x="300" y="345" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#6f436b">${item.sub}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    const photoGrid = document.getElementById("photoGrid");
+    cuteCards.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      const src = item.img && item.img.trim() !== "" ? item.img.trim() : makeCuteSvg(item);
+      card.innerHTML = `
+        <div class="photo-frame">
+          <img src="${src}" alt="${item.title}" />
+        </div>
+        <div class="polaroid-caption">${item.title}</div>
+        <div class="polaroid-sub">${item.sub}</div>
+      `;
+      photoGrid.appendChild(card);
+    });
+
+    // Ambient Floating Sparkles Canvas
+    const spCanvas = document.getElementById("sparkle-canvas");
+    const spCtx = spCanvas.getContext("2d");
+    let sparkles = [];
+
+    function resizeSparkles() {
+      spCanvas.width = window.innerWidth;
+      spCanvas.height = window.innerHeight;
+    }
+    resizeSparkles();
+    window.addEventListener("resize", resizeSparkles);
+
+    const spColors = ["#ff7eb3", "#ffc299", "#c89eff", "#ff9ec7", "#ffe082"];
+    for (let i = 0; i < 36; i++) {
+      sparkles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 2 + Math.random() * 3.5,
+        vy: 0.25 + Math.random() * 0.55,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        color: spColors[i % spColors.length]
+      });
+    }
+
+    function drawSparkles() {
+      spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height);
+      const now = performance.now() * 0.002;
+      for (const s of sparkles) {
+        s.y -= s.vy;
+        s.x += s.vx + Math.sin(now + s.phase) * 0.25;
+        if (s.y < -10) {
+          s.y = spCanvas.height + 10;
+          s.x = Math.random() * spCanvas.width;
+        }
+        spCtx.save();
+        spCtx.globalAlpha = 0.45 + Math.sin(now * 1.5 + s.phase) * 0.25;
+        spCtx.fillStyle = s.color;
+        spCtx.beginPath();
+        spCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        spCtx.fill();
+        spCtx.restore();
+      }
+      requestAnimationFrame(drawSparkles);
+    }
+    drawSparkles();
+  </script>
+</body>
+</html>
